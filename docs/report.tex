@@ -195,11 +195,19 @@
 
 \subsection{FAIR Principles}
 
+The FAIR principles are a data interoperability framework designed in 2016 by Wilkinson et.\ al.~\cite{scidata:fair}. Their main objective is to resolve issues in data sharing and reuse by incentivizing practices that support long-term data preservation~\cite{open-science:fair}.
+
+The design philosophies of FAIR are as follows: \textbf{F}indability, \textbf{A}ccessiblity, \textbf{I}nteroperability, and \textbf{R}eusability.
+
+\subsubsection{Findability}
+
+The Findability principle states that data should be easily discoverable for both humans and machines. To achieve this, datasets should have gloablly unique and persistent identifiers, rich metadata, and be registered or indexed in searchable platforms~\cite{open-science:fair}.
+
 \subsection{Five-Star Linked Open Data}
 
-The Five-Star Linked Open Data is a dataset classification scale that evaluates the interoperability of data. It was invented in 2010 by Tim Burners-Lee and utilizes a five-star sequential scale, wherein datasets are awarded stars based on how many criteria they abide by.
+The Five-Star Linked Open Data is a dataset classification scale that evaluates the interoperability of data. It was invented in 2010 by Tim Burners-Lee and utilizes a five-point sequential scale, wherein datasets are awarded stars based on how many criteria they abide by.
 
-In the 5-star Linked Open Data scale, the selected dataset achieves \textbf{three stars} because it is publicly available in an open, non-proprietary file format: CSV. However, it does not use any open standard from W3C for identification, so it does not meet the requirements for a higher score.
+In the Five-Star Linked Open Data scale, the selected dataset achieves \textbf{three stars} because it is publicly available in an open, non-proprietary file format: CSV. However, it does not use any open standard from W3C for identification, so it does not meet the requirements for a higher score.
 
 Despite its average rating, the Sagres dataset contains a huge issue that significantly hinders its usability: it does not feature a header. This auxiliary row, usually the first in CSV files, names each of the attributes in the dataset, providing additional insight into the values they present. Instead, information about its columns is displayed on the web page where the dataset is hosted, which forces users to consult an external source to properly interpret the data.
 
