@@ -1,0 +1,12 @@
+# IDEs
+.vscode/
+
+# LaTeX output
+docs/build/
+
+report.out
+report.log
+report.aux
+report.toc
+_minted/
+_minted-report/
