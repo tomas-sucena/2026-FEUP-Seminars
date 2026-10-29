@@ -256,6 +256,31 @@ Accessibility refers to data being retrievable using standardized and open proto
     \label{tab:accessibility}
 \end{table}
 
+\subsubsection{Interoperability}
+
+Interoperability concerns the compatibility of data with external datasets and tools. To ease integration with other data sources, it is necessary to use standardized vocabularies and formats~\cite{open-science:fair}.
+
+The assessment of the selected dataset concerning the Interoperability criteria is highlighted in \Cref{tab:interoperability}.
+
+\begin{table}[H]
+    \centering
+    \begin{tblr}{
+      width = \columnwidth,
+      colspec = {X[1,c,m] X[1.8,c,m]},
+      stretch = 0,
+      rowsep = 5pt,
+      hlines = {1pt},
+    }
+        \textbf{Criterion} & \textbf{Dataset Assessment} \\
+        {\textbf{I1} \\ (Meta)data use a formal, shared, broadly applicable language for knowledge representation (e.g. RDF).} & {Not met \\ \small{The dataset is expressed in CSV format, which is not a knowledge representation language.}} \\
+        {\textbf{I2} \\ (Meta)data use vocabularies that themselves follow FAIR.} & {Not met \\ \small{The dataset is appropriately tagged, but no controlled vocabularies are used.}} \\
+        {\textbf{I3} \\ (Meta)data include qualified references to other (meta)data.} & {Partially met \\ \small{The previous version of this dataset is linked, as well as the SAIL Data Management Plan from which it is derived. However, there are no references to the instruments, cruise, ship, or owning instituition (the Navy).}}
+    \end{tblr}
+    \vspace{8pt}
+    \caption{Dataset assessment regarding Interoperability criteria.}
+    \label{tab:interoperability}
+\end{table}
+
 \subsection{Five-Star Linked Open Data}
 
 The Five-Star Linked Open Data is a dataset classification scale that evaluates the interoperability of data. It was invented in 2010 by Tim Burners-Lee and utilizes a five-point sequential scale, wherein datasets are awarded stars based on how many criteria they abide by.
