@@ -232,6 +232,30 @@ The Findability principle states that data should be easily discoverable for bot
     \label{tab:findability}
 \end{table}
 
+\subsubsection{Accessibility}
+
+Accessibility refers to data being retrievable using standardized and open protocols. Additionally, metadata should remain accessible irrespective of the availability of the data it describes~\cite{open-science:fair}.
+
+\Cref{tab:accessibility} depicts how the Sagres dataset measures up against the two Accessibility items.
+
+\begin{table}[H]
+    \centering
+    \begin{tblr}{
+      width = \columnwidth,
+      colspec = {X[1,c,m] X[1.8,c,m]},
+      stretch = 0,
+      rowsep = 5pt,
+      hlines = {1pt},
+    }
+        \textbf{Criterion} & \textbf{Dataset Assessment} \\
+        {\textbf{A1} \\ (Meta)data are retrievable by their identifier using a standard, open, free protocol.} & {Met \\ \small{Access is granted via standard, open web protocols (HTTP/HTTPS). Data files are retrievable via API endpoints.}} \\
+        {\textbf{A2} \\ Metadata remain accessible even when the data are no longer available.} & {Met \\ \small{Metadata is reachable even if the respective data files are archived, updated, or restricted.}}
+    \end{tblr}
+    \vspace{8pt}
+    \caption{Dataset assessment regarding Accessibility criteria.}
+    \label{tab:accessibility}
+\end{table}
+
 \subsection{Five-Star Linked Open Data}
 
 The Five-Star Linked Open Data is a dataset classification scale that evaluates the interoperability of data. It was invented in 2010 by Tim Burners-Lee and utilizes a five-point sequential scale, wherein datasets are awarded stars based on how many criteria they abide by.
