@@ -281,6 +281,29 @@ The assessment of the selected dataset concerning the Interoperability criteria 
     \label{tab:interoperability}
 \end{table}
 
+\subsubsection{Reusability}
+
+The final FAIR principle is Reusability, which details how well documented and replicable the data is. To ensure a dataset is reusable, clear licensing and provenance informance must be provided~\cite{open-science:fair}.
+
+\Cref{tab:reusability} explains the Sagres dataset compliance with the sole Reusability criterion.
+
+\begin{table}[H]
+    \centering
+    \begin{tblr}{
+      width = \columnwidth,
+      colspec = {X[1,c,m] X[1.8,c,m]},
+      stretch = 0,
+      rowsep = 5pt,
+      hlines = {1pt},
+    }
+        \textbf{Criterion} & \textbf{Dataset Assessment} \\
+        {\textbf{R1} \\ (Meta)data are richly described with accurate, relevant attributes, a clear licence, detailed provenance, and community standards.} & {Not met \\ \small{The CSV file has no header, so the columns are not described in the dataset itself. No license is listed on the web page. Provenance is well detailed, as the original dataset is linked, as well as all modifications that were applied to it.}} \\
+    \end{tblr}
+    \vspace{8pt}
+    \caption{Dataset assessment regarding Reusability criteria.}
+    \label{tab:reusability}
+\end{table}
+
 \subsection{Five-Star Linked Open Data}
 
 The Five-Star Linked Open Data is a dataset classification scale that evaluates the interoperability of data. It was invented in 2010 by Tim Burners-Lee and utilizes a five-point sequential scale, wherein datasets are awarded stars based on how many criteria they abide by.
@@ -291,21 +314,15 @@ Despite its average rating, the Sagres dataset contains a huge issue that signif
 
 \subsection{Ethics in data}
 
-% 1.4 Ethics in data
-% Technical quality is not the whole story. Before publishing or reusing a dataset, ask:
-% • Licensing & rights — do you have the right to publish or transform this data? What
-% licence applies?
-% • Personal & sensitive data — does it contain personal data (GDPR)? Is it anonymised/pseudonymised?
-% Was there consent?
-% • Bias & representativeness — who is included, who is missing, and what harm could
-% skewed data cause downstream?
-% • Provenance & transparency — can others trace where the data came from and how it
-% was processed?
-% • Consequences of reuse — how could this data be misused once it is linked and open?
+The dataset is published under a Creative Commons Attribution 4.0 licence~\cite{ccby4} which permits redistribution and transformation provided the creator is credited and changes are indicated. A 5-star version of this dataset is, therefore, a permitted derivative, provided it cites the original record~\cite{barbosa2023sagres} and documents every transformation.
 
-The dataset is available using a Creative Commons Attribution \cite{?} license, allowing re-distribution and re-use of the licensed work on the condition that the creator is appropriately credited. No personal or sensitive data is contained in the dataset. All data present was collected by sensors and crew mates onboard the NRP Sagres ship during a voyage over the Atlantic Ocean.
-% TODO Bias & representatives
-The origin of the data can be traced back to the NRP Sagres ship, and a dataset containing the raw data is available to the public. Anyone can find the original data and see how it was processed. The reuse of this data does not warrant any possible concerns, as the data is available to the public, and it contains only meteorological and ship data from the voyage.
+It contains no personal data following the GDPR guidelines; the observations describe the environment around the vessel, not individuals, and only the author and contributor are named in the metadata. The positions form the trajectory of the vessel, but its route and port calls were publicly announced, so publication adds no meaningful exposure.
+
+Representativeness is the main limitation. The data follows a single ship track between January and May 2020, covering one season along a narrow path rather than the Atlantic as a whole; the planned circumnavigation was interrupted by the COVID-19 pandemic, reducing the global route to an Atlantic loop. A sailing ship also routes for favorable winds and away from storms, likely biasing wind and wave values toward moderate conditions, and several variables (water bucket temperature, visibility, cloud cover) are manual observations subject to observer variability. Treating the data as an Atlantic climatology, or as general model-training data, could therefore lead to misleading conclusions.
+
+Provenance is well documented: the record has a DOI, links to the raw version it derives from, and references the SAIL project's Data Management Plan~\cite{sailDMP}. However, corrections were made by manual editing, so they are described but not reproducible.
+
+The main risk of reuse is decontextualisation rather than malicious use: once linked, individual observations could be merged into other datasets without these caveats. The 5-star version should therefore carry provenance and known limitations alongside the data.
 
 %%
 %% The next two lines define the bibliography style to be used, and
