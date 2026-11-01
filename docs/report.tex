@@ -153,12 +153,7 @@
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-  A clear and well-documented \LaTeX\ document is presented as an
-  article formatted for publication by ACM in a conference proceedings
-  or journal publication. Based on the ``acmart'' document class, this
-  article presents and explains many of the common variations, as well
-  as many of the formatting elements an author may use in the
-  preparation of the documentation of their work.
+This report overviews the development of a reusable and interoperable dataset from a low quality and unsuitable data source: a CSV comprising data collected aboard the NRP Sagres ship. The dataset is first evaluated according to the FAIR principles and the Five-Star Linked Open Data scale, which are standard measures for data interoperability.
 \end{abstract}
 
 %%
@@ -204,7 +199,7 @@ This report presents the process of transforming a low quality dataset into a re
 
 \section{Dataset Evaluation}
 
-The following section justifies the suitability of the selected dataset for this project. To that end, two data interoperability evaluation methods are conducted: the FAIR principles and the Five-Star Linked Open Data scale. Additionally, in \Cref{sec:evaluation:ethics}, the ethical dimension of the dataset is measured.
+The following section justifies the suitability of the selected dataset for this project. To that end, two data interoperability evaluation methods are conducted: the FAIR principles and the Five-Star Linked Open Data scale, as summarized in \Cref{sec:evaluation:fair,sec:evaluation:five-star}, respectively. Additionally, in \Cref{sec:evaluation:ethics}, the ethical dimension of the dataset is measured.
 
 \subsection{FAIR Principles}\label{sec:evaluation:fair}
 
@@ -304,7 +299,7 @@ The final FAIR principle is Reusability, which details how well documented and r
       hlines = {1pt},
     }
         \textbf{Criterion} & \textbf{Dataset Assessment} \\
-        {\textbf{R1} \\ (Meta)data are richly described with accurate, relevant attributes, a clear licence, detailed provenance, and community standards.} & {Not met \\ \small{The CSV file has no header, so the columns are not described in the dataset itself. No license is listed on the web page. Provenance is well detailed, as the original dataset is linked, as well as all modifications that were applied to it.}} \\
+        {\textbf{R1} \\ (Meta)data are richly described with accurate, relevant attributes, a clear license, detailed provenance, and community standards.} & {Not met \\ \small{The CSV file has no header, so the columns are not described in the dataset itself. No license is listed on the web page. Provenance is well detailed, as the original dataset is linked, as well as all modifications that were applied to it.}} \\
     \end{tblr}
     \vspace{8pt}
     \caption{Dataset assessment regarding Reusability criteria.}
@@ -313,7 +308,7 @@ The final FAIR principle is Reusability, which details how well documented and r
 
 \subsection{Five-Star Linked Open Data}\label{sec:evaluation:five-star}
 
-The Five-Star Linked Open Data is a dataset classification scale that evaluates the interoperability of data. It was invented in 2010 by Tim Burners-Lee and utilizes a five-point sequential scale, wherein datasets are awarded stars based on how many criteria they abide by.
+The Five-Star Linked Open Data is a dataset classification scale that evaluates the interoperability of data. It was invented in 2010 by Tim Berners-Lee and utilizes a five-point sequential scale, wherein datasets are awarded stars based on how many criteria they abide by.
 
 In the Five-Star Linked Open Data scale, the selected dataset achieves \textbf{three stars} because it is publicly available in an open, non-proprietary file format: CSV. However, it does not use any open standard from W3C for identification, so it does not meet the requirements for a higher score.
 
@@ -321,7 +316,7 @@ Despite its average rating, the Sagres dataset contains a huge issue that signif
 
 \subsection{Ethics in data}\label{sec:evaluation:ethics}
 
-The dataset is published under a Creative Commons Attribution 4.0 licence~\cite{ccby4} which permits redistribution and transformation provided the creator is credited and changes are indicated. A 5-star version of this dataset is, therefore, a permitted derivative, provided it cites the original record~\cite{barbosa2023sagres} and documents every transformation.
+The dataset is published under a Creative Commons Attribution 4.0 licence~\cite{ccby4}, which allows redistribution and transformation provided the creator is credited and changes are indicated. A 5-star version of this dataset is, therefore, a permitted derivative, provided it cites the original record~\cite{barbosa2023sagres} and documents every transformation.
 
 It contains no personal data following the GDPR guidelines; the observations describe the environment around the vessel, not individuals, and only the author and contributor are named in the metadata. The positions form the trajectory of the vessel, but its route and port calls were publicly announced, so publication adds no meaningful exposure.
 
