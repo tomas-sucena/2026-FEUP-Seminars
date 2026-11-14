@@ -339,20 +339,55 @@ The main risk of reuse is decontextualisation rather than malicious use: once li
 
 \section{Appendix}
 
+\subsection{RDF Data Model}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/rdf-diagram.pdf}
+  \label{fig:data-model}
+\end{figure}
+
 \subsection{Vocabulary Alignment}
+
+\begin{longtblr}[
+    caption = {Vocabulary alignment for the dataset concepts.},
+    label = {tab:vocabulary-alignment-concepts},
+  ]{
+    width = \textwidth,
+    colspec = {X[1.3,c,m] X[2,c,m] X[3.2,l,m]},
+    stretch = 0,
+    rowsep = 5pt,
+    hlines = {1pt},
+    rowhead = 1,
+  }
+    \textbf{Concept} & \textbf{Candidate RDF classes} & \textbf{Selection} \\
+    {\textbf{Dataset}} & {\texttt{dcat:Dataset} \\ \texttt{schema:Dataset} \\ \texttt{void:Dataset} \\ \texttt{qb:DataSet} \\ \texttt{prov:Entity}} & {\texttt{dcat:Dataset} \\ \small{The W3C standard for describing datasets in catalogs, and the class that DCAT's own properties (\texttt{dcterms:title}, \texttt{dcterms:license}, \dots) are defined for. \texttt{void:} and \texttt{qb:} target RDF-specific or statistical-cube datasets, and \texttt{schema:Dataset} would add a vocabulary.}} \\
+    {\textbf{Person}} & {\texttt{foaf:Person} \\ \texttt{schema:Person} \\ \texttt{prov:Person} \\ \texttt{vcard:Individual}} & {\texttt{foaf:Person} \\ \small{Widely deployed and compatible with the \texttt{dcterms:Agent} range of \texttt{dcterms:creator}. \texttt{prov:Person} would be more parsimonious since PROV-O is already used, but it is far less adopted for describing people.}} \\
+    {\textbf{Location}} & {\texttt{dcterms:Location} \\ \texttt{geo:Feature} \\ \texttt{geo:SpatialThing} \\ \texttt{schema:Place}} & {\texttt{dcterms:Location} \\ \small{The range DCAT uses for spatial coverage, and a good match for a named region such as the Atlantic Ocean. \texttt{geo:Feature} (GeoSPARQL) would only pay off if you attach geometries.}} \\
+    {\textbf{License document}} & {\texttt{dcterms:LicenseDocument} \\ \texttt{cc:License} \\ \texttt{odrl:Policy} \\ \texttt{spdx:License}} & {\texttt{dcterms:LicenseDocument} \\ \small{The range of \texttt{dcterms:license} in DCAT, and DCMI Terms is already in the model. The license itself is identified by its SPDX URI. \texttt{cc:License} covers only Creative Commons and ODRL is much heavier.}} \\
+    {\textbf{Activity}} & {\texttt{prov:Activity} \\ \texttt{schema:Event} \\ \texttt{dul:Event}} & {\texttt{prov:Activity} \\ \small{The range of \texttt{prov:wasGeneratedBy}, which DCAT 3 uses for datasets. It describes something that happens over time and uses or produces entities, such as an excursion. PROV-O is already used.}} \\
+    {\textbf{Agent}} & {\texttt{prov:Agent} \\ \texttt{foaf:Agent} \\ \texttt{dcterms:Agent}} & {\texttt{prov:Agent} \\ \small{The range of \texttt{prov:wasAssociatedWith}, and its definition (bearing responsibility for an activity) fits a ship. \texttt{foaf:Agent} and \texttt{dcterms:Agent} add no semantics here.}} \\
+    {\textbf{Platform}} & {\texttt{sosa:Platform} \\ \texttt{ssn:System} \\ \texttt{schema:Vehicle}} & {\texttt{sosa:Platform} \\ \small{An entity that hosts sensors, the role the ship plays, and the domain of \texttt{sosa:hosts}. \texttt{ssn:System} models composition rather than hosting, and \texttt{schema:Vehicle} is too specific and external.}} \\
+    {\textbf{Observation collection}} & {\texttt{sosa:ObservationCollection} \\ \texttt{prov:Collection} \\ \texttt{dcat:Dataset} \\ \texttt{qb:DataSet}} & {\texttt{sosa:ObservationCollection} \\ \small{Built for grouping observations that share a sensor, property or feature of interest, and it is the class that \texttt{sosa:hasMember} expects. Weaker on stability (2023 edition); \texttt{prov:Collection} is the fallback.}} \\
+    {\textbf{Observation}} & {\texttt{sosa:Observation} \\ \texttt{qb:Observation} \\ \texttt{schema:Observation} \\ \texttt{oboe:Observation}} & {\texttt{sosa:Observation} \\ \small{W3C Recommendation, the de facto standard for sensor data, and it carries the result and time properties used in the model. \texttt{qb:Observation} targets statistical cubes.}} \\
+    {\textbf{Sensor}} & {\texttt{sosa:Sensor} \\ \texttt{saref:Sensor} \\ \texttt{ssn:System}} & {\texttt{sosa:Sensor} \\ \small{Domain of \texttt{observes} and \texttt{madeObservation}, so the best fit and part of the vocabulary already used. \texttt{saref:Sensor} targets smart-home devices.}} \\
+    {\textbf{Observable property}} & {\texttt{sosa:ObservableProperty} \\ generic \texttt{Property} (SOSA/SSN 2023 draft) \\ \texttt{qudt:QuantityKind} \\ \texttt{dul:Quality}} & {\texttt{sosa:ObservableProperty} \\ \small{The class in the 2017 Recommendation and the one in your model. The generic \texttt{Property} replaces it only in a draft, and QUDT would add a vocabulary. Instances can still be drawn from controlled vocabularies.}} \\
+    {\textbf{Feature of interest}} & {\texttt{sosa:FeatureOfInterest} \\ \texttt{geo:Feature} \\ \texttt{dul:Entity} \\ \texttt{skos:Concept}} & {\texttt{sosa:FeatureOfInterest} \\ \small{The thing whose property is observed (ocean water). \texttt{geo:Feature} carries spatial semantics that aren't needed, and \texttt{skos:Concept} would conflate the substance with its description.}} \\
+    {\textbf{Temporal entity}} & {\texttt{time:TemporalEntity} \\ \texttt{time:Instant} \\ \texttt{time:Interval} \\ \texttt{dcterms:PeriodOfTime}} & {\texttt{time:TemporalEntity} \\ \small{The range of \texttt{sosa:phenomenonTime}, generic enough to allow instants and intervals. OWL-Time is a W3C Recommendation and is already used. \texttt{dcterms:PeriodOfTime} is less expressive.}} \\
+\end{longtblr}
 
 \begin{longtblr}[
     caption = {Vocabulary alignment for the dataset properties.},
     label = {tab:vocabulary-alignment},
   ]{
     width = \textwidth,
-    colspec = {X[1.3,c,m] X[2,l,m] X[3.2,l,m]},
+    colspec = {X[1.3,c,m] X[2,c,m] X[3.2,l,m]},
     stretch = 0,
     rowsep = 5pt,
     hlines = {1pt},
     rowhead = 1,
   }
-    \textbf{Property} & \textbf{Candidate terms} & \textbf{Selection} \\
+    \textbf{Property} & \textbf{Candidate RDF terms} & \textbf{Selection} \\
     {\textbf{Title}} & {\texttt{dcterms:title} \\ \texttt{dc:title} \\ \texttt{rdfs:label} \\ \texttt{skos:prefLabel} \\ \texttt{schema:name}} & {\texttt{dcterms:title} \\ \small{Exact fit and the term DCAT prescribes for dataset titles; DCMI Terms is already in the model. The label properties are generic and \texttt{schema:name} would add a vocabulary.}} \\
     {\textbf{Release date}} & {\texttt{dcterms:issued} \\ \texttt{dcterms:created} \\ \texttt{dcterms:available} \\ \texttt{schema:datePublished}} & {\texttt{dcterms:issued} \\ \small{Formal date of publication, as recommended by DCAT. \texttt{created} is the authoring date and \texttt{available} the start of access. Already in DCMI.}} \\
     {\textbf{Creator}} & {\texttt{dcterms:creator} \\ \texttt{dc:creator} \\ \texttt{prov:wasAttributedTo} \\ \texttt{schema:creator}} & {\texttt{dcterms:creator} \\ \small{DCAT-recommended, and its range \texttt{dcterms:Agent} covers \texttt{foaf:Person}. \texttt{prov:wasAttributedTo} is broader (any attribution) and \texttt{dc:} terms have no range semantics.}} \\
