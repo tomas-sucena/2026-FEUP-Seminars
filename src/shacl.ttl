@@ -1,8 +1,11 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms#> .
 @prefix dash: <http://datashapes.org/dash#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix shapes: <http://example.org> . # custom namespace
@@ -69,3 +72,119 @@ shapes:DatasetShape
         sh:class sosa:ObservationCollection ;
         sh:minCount 1 ;
     ] ;
+
+shapes:ObservationCollectionShape
+    a sh:NodeShape ;
+    sh:targetClass sosa:ObservationCollection;
+
+    # Sensor — sosa:Sensor, 1
+    sh:property [
+        sh:path sosa:madeBySensor ;
+        sh:name "Sensor" ;
+        sh:class sosa:Sensor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+
+    # Observable Property — sosa:ObservableProperty, 1
+    sh:property [
+        sh:path sosa:observedProperty ;
+        sh:name "Observable Property" ;
+        sh:class sosa:ObservableProperty ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+
+    # Feature of Interest — sosa:FeatureOfInterest, 1
+    sh:property [
+        sh:path sosa:hasFeatureOfInterest ;
+        sh:name "Feature of Interest" ;
+        sh:class sosa:FeatureOfInterest ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+
+    # Observation — sosa:Observation, 1..n
+    sh:property [
+        sh:path sosa:hasMember ;
+        sh:name "Observation" ;
+        sh:class sosa:Observation ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:SensorShape
+    a sh:NodeShape ;
+    sh:targetClass sosa:Sensor ;
+
+    # ObservableProperty — sosa:ObservableProperty, 1
+    sh:property [
+        sh:path sosa:observes ;
+        sh:name "Observable Property" ;
+        sh:class sosa:ObservableProperty ;
+        sh:minCount 1 ;
+    ] .
+
+    # TODO
+
+shapes:ObservablePropertyShape
+    a sh:NodeShape ;
+    sh:targetClass sosa:ObservableProperty ;
+
+    # Sensor — sosa:Sensor, 1
+    sh:property [
+        sh:path sosa:isObservedBy ;
+        sh:name "Sensor" ;
+        sh:class sosa:Sensor ;
+        sh:minCount 1 ;
+    ] ;
+
+    # FeatureOfInterest — sosa:FeatureOfInterest, 1
+    sh:property [
+        sh:path sosa:isPropertyOf ;
+        sh:name "Feature of Interest" ;
+        sh:class sosa:FeatureOfInterest ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+shapes:FeatureOfInterestShape
+    a sh:NodeShape ;
+    sh:targetClass sosa:FeatureOfInterest ;
+
+    # ObservableProperty — sosa:ObservableProperty, 1..n
+    sh:property [
+        sh:path sosa:hasProperty ;
+        sh:name "Observable Property" ;
+        sh:class sosa:ObservableProperty ;
+        sh:minCount 1 ;
+    ] ;
+
+    # ObservationCollection — sosa:ObservationCollection, 1
+    sh:property [
+        sh:path sosa:isFeatureOfInterestOf ;
+        sh:name "Observation Collection" ;
+        sh:class sosa:ObservationCollection ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:ObservationShape
+    a sh:NodeShape ;
+    sh:targetClass sosa:Observation ;
+
+    # Result — rdfs:Literal, 1
+    sh:property [
+        sh:path sosa:hasSimpleResult ;
+        sh:name "Result" ;
+        sh:class rdfs:Literal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+
+    # Timestamp — time:TemporalEntity, 1
+    sh:property [
+        sh:path sosa:phenomenonTime ;
+        sh:name "Timestamp" ;
+        sh:class time:TemporalEntity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
