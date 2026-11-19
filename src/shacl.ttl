@@ -7,12 +7,13 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix shapes: <http://example.org> . # custom namespace
 
 shapes:DatasetShape
     a sh:NodeShape ;
-    sh:targetNode dcat:Dataset ;
+    sh:targetClass dcat:Dataset ;
 
     # Title
     sh:property [
@@ -27,7 +28,7 @@ shapes:DatasetShape
     sh:property [
         sh:path dcterms:issued ;
         sh:name "Publication date" ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:date ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
     ] ;
@@ -37,15 +38,14 @@ shapes:DatasetShape
         sh:path dcterms:creator ;
         sh:name "Creator";
         sh:class foaf:Person ;
-        sh:minCount 1 ;
     ] ;
 
     # Location
     sh:property [
         sh:path dcterms:spatial ;
-        sh:name "Location"
+        sh:name "Location" ;
         sh:class dcterms:Location ;
-        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] ;
 
     # License
@@ -53,6 +53,8 @@ shapes:DatasetShape
         sh:path dcterms:license ;
         sh:name "License" ;
         sh:class dcterms:LicenseDocument ;
+        sh:nodeKind sh:IRI ; 
+        sh:pattern "^http://spdx\\.org/licenses/" ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
     ] ;
@@ -63,6 +65,7 @@ shapes:DatasetShape
         sh:name "Activity" ;
         sh:class prov:Activity ;
         sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] ;
 
     # Columns of the dataset
