@@ -1,34 +1,71 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix dcterms: <http://purl.org/dc/terms/ > .
+@prefix dcterms: <http://purl.org/dc/terms#> .
 @prefix dash: <http://datashapes.org/dash#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix shapes: <http://example.org> . # custom namespace
 
-schema:PersonShape
+shapes:DatasetShape
     a sh:NodeShape ;
-    sh:targetClass dcat:Dataset ;
+    sh:targetNode dcat:Dataset ;
+
+    # Title
     sh:property [
-        sh:path dcterms:creator ;
-        sh:datatype xsd:string ;
-        sh:name "" ;
-    ] ;
-    sh:property [
-        sh:path schema:birthDate ;
-        sh:lessThan schema:deathDate ;
+        sh:path dcterms:title ;
+        sh:name "Title" ;
+        sh:datatype rdf:langString ;
+        sh:minCount 1 ;
         sh:maxCount 1 ;
     ] ;
+
+    # Publication date
     sh:property [
-        sh:path schema:gender ;
-        sh:in ( "female" "male" ) ;
+        sh:path dcterms:issued ;
+        sh:name "Publication date" ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] ;
+    
+    # Creator
     sh:property [
-        sh:path schema:address ;
-        sh:node schema:AddressShape ;
+        sh:path dcterms:creator ;
+        sh:name "Creator";
+        sh:class foaf:Person ;
+        sh:minCount 1 ;
+    ] ;
+
+    # Location
+    sh:property [
+        sh:path dcterms:spatial ;
+        sh:name "Location"
+        sh:class dcterms:Location ;
+        sh:minCount 1 ;
+    ] ;
+
+    # License
+    sh:property [
+        sh:path dcterms:license ;
+        sh:name "License" ;
+        sh:class dcterms:LicenseDocument ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+
+    # Activity that generated the dataset
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:name "Activity" ;
+        sh:class prov:Activity ;
+        sh:minCount 1 ;
     ] .
 
-schema:PersonShape
-    a sh:NodeShape ;
-    sh:targetClass 
+    # Columns of the dataset
+    sh:property [
+        sh:path dcterms:hasPart ;
+        sh:name "Dataset column" ;
+        sh:class sosa:ObservationCollection ;
+        sh:minCount 1 ;
+    ] ;
