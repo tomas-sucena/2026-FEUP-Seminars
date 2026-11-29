@@ -324,7 +324,23 @@ Representativeness is the main limitation. The data follows a single ship track 
 
 Provenance is well documented: the record has a DOI, links to the raw version it derives from, and references the SAIL project's Data Management Plan~\cite{sailDMP}. However, corrections were made by manual editing, so they are described but not reproducible.
 
-The main risk of reuse is decontextualisation rather than malicious use: once linked, individual observations could be merged into other datasets without these caveats. The 5-star version should therefore carry provenance and known limitations alongside the data.
+The main risk of reuse is decontextualisation rather than malicious use: once linked, individual observations could be merged into other datasets without these caveats. The Five-Star version should therefore carry provenance and known limitations alongside the data.
+
+\section{Development}
+
+\subsection{The RDF Data Model}
+
+The first step in designing a Five--Star dataset is researching the semantic data models that can be utilized to shape it. To maximize the interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
+
+RDF portrays information as semantic triples, which are sequences of three entities (\textbf{subject}, \textbf{predicate}, and \textbf{object}) that codify a  statement. The subject depicts the resource being characterized and is identified by an International Resource Identifier (IRI). The property or relationship conveyed by the triple is the predicate and, similarly to the subject, it is expressed by an IRI.\@ Finally, the object is the value of the property or relationship and can be either an IRI or a literal (e.g., string, number, etc.). \Cref{fig:rdf-model} illustrates the basic concepts of the RDF model.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/Basic_RDF_Graph.png}
+  \caption{The three components of the RDF model.}
+  \label{fig:rdf-model}
+\end{figure}
+
 
 %%
 %% The next two lines define the bibliography style to be used, and
@@ -344,6 +360,7 @@ The main risk of reuse is decontextualisation rather than malicious use: once li
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{figures/rdf-diagram.pdf}
+  \caption{The RDF data model that represents the dataset.}
   \label{fig:data-model}
 \end{figure}
 
