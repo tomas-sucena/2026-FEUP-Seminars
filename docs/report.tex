@@ -328,11 +328,11 @@ The main risk of reuse is decontextualisation rather than malicious use: once li
 
 \section{Development}
 
-\subsection{The RDF Data Model}
+\subsection{Understanding the RDF Data Model}
 
 The first step in designing a Five--Star dataset is researching the semantic data models that can be utilized to shape it. To maximize the interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
 
-RDF portrays information as semantic triples, which are sequences of three entities (\textbf{subject}, \textbf{predicate}, and \textbf{object}) that codify a  statement. The subject depicts the resource being characterized and is identified by an International Resource Identifier (IRI). The property or relationship conveyed by the triple is the predicate and, similarly to the subject, it is expressed by an IRI.\@ Finally, the object is the value of the property or relationship and can be either an IRI or a literal (e.g., string, number, etc.). \Cref{fig:rdf-model} illustrates the basic concepts of the RDF model.
+RDF portrays information as semantic triples, which are sequences of three entities (\textbf{subject}, \textbf{predicate}, and \textbf{object}) that codify a  statement~\cite{graphwise:rdf}. The subject depicts the resource being characterized and is identified by an International Resource Identifier (IRI). The property or relationship conveyed by the triple is the predicate and, similarly to the subject, it is expressed by an IRI.\@ Finally, the object is the value of the property or relationship and can be either an IRI or a literal (e.g., string, number, etc.). \Cref{fig:rdf-model} illustrates the basic concepts of the RDF model.
 
 \begin{figure}[H]
   \centering
@@ -341,6 +341,20 @@ RDF portrays information as semantic triples, which are sequences of three entit
   \label{fig:rdf-model}
 \end{figure}
 
+When represented by IRIs, RDF objects can themselves be resources and, as such, the subjects of other triples. Consequently, a \textbf{knowledge graph} is established because separate triples become interconnected and enrich the data. These links can even extend to datasets: if two or more graphs share nodes, information from distinct sources becomes intertwinned. \Cref{fig:rdf-example} demonstrates an example of how RDF can be leveraged to increase the linkability of data.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/example-rdf-graph.jpg}
+  \caption{A small example of an RDF knowledge graph.}
+  \label{fig:rdf-example}
+\end{figure}
+
+While RDF is a powerful framework for defining interoperable data, it is ineffective if every developer defines their own concepts to model their datasets. The strength of RDF lies in the reuse of resources: if datasets point to commonly used terms with well established meanings, then their data becomes intrinsically connected with other datasets that utilize the same terms. To address this need, several ontologies have been published online for developers to use.
+
+An \textbf{ontology} is a formal representation of knowledge in a specific domain. It constitutes the collection of terms needed to express the information within said domain and includes the concepts (subjects and objects) and properties (predicates) that link them~\cite{medium:ontology}. For instance, a video game ontology could be defined to establish the relationships between games, game genres, developers, and reviewers.
+
+Ontologies specify two types of terms: \textbf{classes} and \textbf{properties}. Classes correspond to RDF resources and pertain to the entities in the knowledge domain. In turn, properties are the RDF predicates and define how two entities are related. Depending on the types of resources that they link, properties can be classified as \textbf{datatype} or \textbf{object}: the former relate a class to a literal value (e.g. `Bob is 35 years old.'), whereas the latter connect two classes (e.g., `Bob is married to Alice.'). Therefore, ontology selection is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
 
 %%
 %% The next two lines define the bibliography style to be used, and
