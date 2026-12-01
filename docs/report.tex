@@ -329,6 +329,7 @@ The main risk of reuse is decontextualisation rather than malicious use: once li
 \section{Development}
 
 \subsection{Understanding the RDF Data Model}
+\label{sec:development:rdf}
 
 The first step in designing a Five--Star dataset is researching the semantic data models that can be utilized to shape it. To maximize the interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
 
@@ -350,11 +351,24 @@ When represented by IRIs, RDF objects can themselves be resources and, as such, 
   \label{fig:rdf-example}
 \end{figure}
 
-While RDF is a powerful framework for defining interoperable data, it is ineffective if every developer defines their own concepts to model their datasets. The strength of RDF lies in the reuse of resources: if datasets point to commonly used terms with well established meanings, then their data becomes intrinsically connected with other datasets that utilize the same terms. To address this need, several ontologies have been published online for developers to use.
+While RDF is a powerful framework for defining interoperable data, it is ineffective if every developer defines their own concepts to model their datasets. The strength of RDF lies in the reuse of resources: if datasets point to commonly used terms with well established meanings, then their data becomes intrinsically connected with other datasets that utilize the same terms. This is precisely the objective of the Semantic Web: to have data move beyond standalone information on the web by creating links that allow people and machines alike to explore the web of data~\cite{berners-lee:linked-data}.
 
 An \textbf{ontology} is a formal representation of knowledge in a specific domain. It constitutes the collection of terms needed to express the information within said domain and includes the concepts (subjects and objects) and properties (predicates) that link them~\cite{medium:ontology}. For instance, a video game ontology could be defined to establish the relationships between games, game genres, developers, and reviewers.
 
-Ontologies specify two types of terms: \textbf{classes} and \textbf{properties}. Classes correspond to RDF resources and pertain to the entities in the knowledge domain. In turn, properties are the RDF predicates and define how two entities are related. Depending on the types of resources that they link, properties can be classified as \textbf{datatype} or \textbf{object}: the former relate a class to a literal value (e.g. `Bob is 35 years old.'), whereas the latter connect two classes (e.g., `Bob is married to Alice.'). Therefore, ontology selection is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
+Ontologies specify two types of terms: \textbf{classes} and \textbf{properties}. Classes correspond to RDF resources and pertain to the entities in the knowledge domain. In turn, properties are the RDF predicates and define how two entities are related. Depending on the types of resources that they link, properties can be classified as \textbf{datatype} or \textbf{object}: the former relate a class to a literal value (e.g. `Bob is 35 years old.'), whereas the latter connect two classes (e.g., `Bob is married to Alice.').
+
+To address the need for reusable vocabularies, several ontologies covering a wide range of terms, from frequently used notation to domain--specific knowledge, have been published online. The followist list presents a few of the most widely adopted:
+
+\begin{itemize}
+  \item \textbf{Dublin Core (DCTERMS)\footnote{\url{https://www.dublincore.org/specifications/dublin-core/dcmi-terms/}} -} A metadata vocabulary featuring common terms for describing resources, such as title, creator, subject, date, format, and license, among others.
+  \item \textbf{PROV-O\footnote{\url{https://www.w3.org/TR/prov-o/}} -} The W3C Provenance Ontology, which provides a set of classes and properties for representing and exchanging provenance information. It enables describing the entities, activities, and agents involved in the creation, modification, and use of resources.
+  \item \textbf{Friend of a Friend (FOAF)\footnote{\url{https://xmlns.com/foaf/spec/}} -} An ontology for describing people, their characteristics, social relationships, and affiliations, as well as the connections between people and the resources they create or interact with.
+  \item \textbf{GeoSPARQL\footnote{\url{https://www.ogc.org/standards/geosparql/}} -} An ontology for representing and describing geospatial information, providing standardized concepts and properties for expressing geographic features, locations, and spatial relationships.
+\end{itemize}
+
+\subsection{Choosing the Ontologies}
+
+As became clear in \Cref{sec:development:rdf}, ontology selection is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
 
 %%
 %% The next two lines define the bibliography style to be used, and
