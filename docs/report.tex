@@ -368,7 +368,31 @@ To address the need for reusable vocabularies, several ontologies covering a wid
 
 \subsection{Choosing the Ontologies}
 
-As became clear in \Cref{sec:development:rdf}, ontology selection is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
+Having understood the RDF model, the next step to attain a Five--Star dataset was deciding on the ontologies to use. As became clear in \Cref{sec:development:rdf}, this is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
+
+Given the characteristics of the Sagres dataset, the following four ontologies were selected:
+
+\subsubsection*{Data Catalog Vocabulary (DCAT)}
+
+DCAT is a metadata ontology for describing datasets and data services.
+
+For this dataset, only one term from DCAT was needed: the \texttt{dcat:Dataset} class. As the name implies, this term was utilized to represent the central concept of the data model, which is the Sagres dataset itself. While other more generic terms from ontologies already in use could have been chosen instead, this class offers a more semantically appropriate representation, as it not only explicitly identifies the resource as a dataset but also provides numerous properties for dataset description.
+
+\subsubsection*{Dublin Core (DCTERMS)}
+
+Dublin Core is a popular metadata ontology that provides a standardized set of terms for describing and characterizing resources. As \texttt{dcat:Dataset} mostly uses predicates from this ontology to detail its attributes, namely the dataset title (\texttt{dcterms:title}), creator (\texttt{dcterms:creator}), license (\texttt{dcterms:license}), and release date (\texttt{dcterms:issued}), its inclusion in this project was necessary.
+
+\subsubsection*{Friend of a Friend (FOAF)}
+
+FOAF is the standard ontology for representing people and social relationships. It provides a plethora of terms for describing individuals and their characteristics, such as their names, email addresses, affiliations, and relationships with other people and resources.
+
+For this project, \texttt{foaf:Person} was utilized as the object of the \texttt{dcterms:creator} predicate to identify the author of the dataset. Similarly to \texttt{dcat:Dataset}, other classes could have been chosen instead, but the explicit specification that the dataset was curated by a human was an important semantic aspect that should not be overlooked.
+
+\subsubsection*{PROV-O}
+
+PROV-O is a notable ontology for documenting provenance, that is, the origin and history of a resource. It features terms for defining the entities, activities, and agents responsible for the creation, modification, and use of data, thus allowing the processes through which resources are produced and maintained to be represented alongside them.
+
+The Sagres dataset benefits from this ontology, as it facilitates outlining the activity that generated the data: the NRP Sagres 2020 voyage. By representing this excursion as a \texttt{prov:Activity}, it becomes possible to explicitly associate the dataset with the process from which it originated, establishing a link between the collected data and its generation context.
 
 %%
 %% The next two lines define the bibliography style to be used, and
