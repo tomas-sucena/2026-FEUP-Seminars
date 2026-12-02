@@ -1,6 +1,6 @@
 # Data Interoperability Workshop
 
-***Designing an Interoperable Dataset based on the 2020 NRP Sagres excursion***
+***Designing an Interoperable Dataset Based on Meteorological Data from the 2020 NRP Sagres excursion***
 
 ### Authors
 
