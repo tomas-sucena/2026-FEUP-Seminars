@@ -326,10 +326,9 @@ Provenance is well documented: the record has a DOI, links to the raw version it
 
 The main risk of reuse is decontextualisation rather than malicious use: once linked, individual observations could be merged into other datasets without these caveats. The Five-Star version should therefore carry provenance and known limitations alongside the data.
 
-\section{Development}
+\section{Development}\label{sec:development}
 
-\subsection{Understanding the RDF Data Model}
-\label{sec:development:rdf}
+\subsection{Understanding the RDF Data Model}\label{sec:development:rdf}
 
 The first step in designing a Five-Star dataset is researching the semantic data models that can be utilized to shape it. To maximize the interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
 
@@ -416,7 +415,17 @@ Creating the LDAP also entails \textbf{minting} new terms, that is, defining the
 
 \section{Results and Discussion}
 
+The new dataset was generated following the process described in \Cref{sec:development}. It features two main sections: the metadata and the observation columns, as portayed in \Cref{fig:data-model}. The observations are grouped by observable property, as that separation allows reusing the sensor and feature of interest information.
+
+This section presents the advantages of the new dataset compared to the source version, as well as its reevaluation on the Five-Star Open Data model.
+
 \subsection{Improvements}
+
+The version of the dataset developed for this project enhances the original in a few key areas. First, the metadata is directly coupled with the actual data, allowing users to understand the dataset's provenance and the observation columns without having to consult any external source.
+
+Moreover, since the dataset employs RDF with URIs and IRIs that resolve to ontology definitions, each observation exhibits an inherent formal meaning. As such, metadata is not only embedded in the dataset but also comprehensible by machines, bypassing the limitation of column headers that only humans can decipher. In turn, data can be interpreted, validated, and integrated automatically, without human-written documentation or custom parsing.
+
+Naturally, there are some areas where the original dataset outshines the new version, particularly concerning performance. In fact, for more streamlined purposes, it is more accessible to fetch the needed values from the original tabular columns. For example, a weather app that merely wants to record the temperatures of the Atlantic ocean during this excursion would find the extra provenance and metadata information fruitless. Nevertheless, for general-purpose use, the RDF version is the stronger option because it is self-contained, self-describing, and carries the context of the voyage and its observations, so it can be examined and reused without external documentation.
 
 \subsection{Revisiting the Classification}
 
