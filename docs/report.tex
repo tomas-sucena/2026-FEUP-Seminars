@@ -404,9 +404,15 @@ The Semantic Sensor Network (SSN\footnote{\url{https://www.w3.org/TR/vocab-ssn/}
 
 SOSA is the core ontology of this project because it defines the terms for expressing the data collected aboard the NRP Sagres. The ship's sensors, observed properties, features of interest and individual observations, along with their results and timestamps, are all modelled with SOSA classes and properties. Furthermore, since SOSA contains a term for grouping related observations, it complies with the requirement established in ..., thus enabling the deduplication of information relating the sensors and features of interest. 
 
-\subsection{Defining the LDAP}
+\subsection{Designing the LDAP}
 
 In information science, an Application Profile (AP) is a data specification that aims to streamline data exchange in a well-defined application context. To that end, it reuses concepts from other semantic data specifications while introducing more specificity by highlighting mandatory, recommended, and optional elements~\cite{semic:application-profiles}.\ \textbf{Linked Data Application Profiles} (LDAPs) are APs written with RDF that are specifically curated for data interoperability and the Semantic Web.
+
+The preparation of the LDAP for this project involved three phases. First, the RDF data model was schematized, following a data-driven and bottom-up approach where the values from the dataset and respective constraints were duly scrutinized. Then, for each concept in the data model, candidate classes and properties were elicited, a process which is designated \textbf{vocabulary alignment}. Finally, for each term in the vocabulary, the best candidate was selected by balancing three criteria: semantic fit, stability, and ontology adoption. The output of this final stage, and consequently the main artifact of the LDAP, was a \textbf{constraint matrix}, which is a table detailing the domain, range, cardinality, and encoding scheme of every term used in the project.
+
+Creating the LDAP also entails \textbf{minting} new terms, that is, defining the domain-specific concepts that do not exist in any ontology. This process requires uploading the new terms, together with their definitions and URIs, to a persistent and dereferenceable namespace (for example, one hosted on w3id.org), so that they can be resolved and reused by others. However, since all concepts in this project could be clearly expressed using exising ontologies, no minting was needed.
+
+\Cref{fig:data-model} illustrates the RDF data model of the project. While a data-driven approach was followed, this diagram was updated \textit{a posteriori} to include the chosen classes and predicates for further clarity. \Cref{tab:vocabulary-alignment-concepts,tab:vocabulary-alignment-properties} depict the vocabulary alignment for the concepts and properties of the dataset, respectively. Finally, \Cref{tab:constraint-matrix} summarizes the constraint matrix of the project, featuring the terms that were selected to turn the dataset into its Five--Star version.
 
 %%
 %% The next two lines define the bibliography style to be used, and
@@ -461,7 +467,7 @@ In information science, an Application Profile (AP) is a data specification that
 
 \begin{longtblr}[
     caption = {Vocabulary alignment for the dataset properties.},
-    label = {tab:vocabulary-alignment},
+    label = {tab:vocabulary-alignment-properties},
   ]{
     width = \textwidth,
     colspec = {X[1.6,c,m] X[2,c,m] X[3,l,m]},
