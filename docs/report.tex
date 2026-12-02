@@ -435,6 +435,14 @@ Considering that the updated dataset uses URIs and IRIs to label concepts and re
 
 Regarding the fifth and final star, the dataset utilizes RDF to connect itself to other sources, allowing both humans and machines to find links between its data and external knowledge bases on the Web. For instance, as the Atlantic Ocean is represented by a URI that is linked to an equivalent resource in Wikidata, a user or application exploring the Sagres data can follow that connection to discover additional information about the ocean, such as its geographic extent or other datasets that refer to the same entity. Given that the core entities in the dataset were linked in this way, the dataset can be referenced by external data and itself features outgoing edges that situate it within the wider Web of Data, thus deserving the final classification mark.
 
+\section{Conclusion}
+
+This report presented the transformation of the Sagres dataset from a standard CSV file to an interlinked resource. By leveraging RDF to simultaneously provide persistent identifiers to its information and connect to other data sources scattered across the Web, the new version of the dataset proves easy to adopt and reuse.
+
+Compared to the tabular variant, the RDF dataset embeds its metadata and provenance directly alongside the observations, so it can be interpreted, queried, and integrated without external documentation. This comes at a cost in performance and simplicity, which makes the original format preferable for narrow and lightweight uses. For general-purpose use, however, the RDF version is the more complete and reusable resource.
+
+Regarding future work, the most important next steps would be exposing the dataset through a public SPARQL endpoint so it could be queried by other applications. Additional linkage to other sources (e.g., oceanographic datasets) would also enrich the interoperability of the data, making it possible to compare and combine the Sagres observations with measurements from other campaigns and to place them in a broader scientific context. Lastly, applying the methodology described in this report to observations from other voyages would also determine how well it generalizes and help identify points for improvement.
+
 %%
 %% The next two lines define the bibliography style to be used, and
 %% the bibliography file.
