@@ -331,7 +331,7 @@ The main risk of reuse is decontextualisation rather than malicious use: once li
 \subsection{Understanding the RDF Data Model}
 \label{sec:development:rdf}
 
-The first step in designing a Five--Star dataset is researching the semantic data models that can be utilized to shape it. To maximize the interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
+The first step in designing a Five-Star dataset is researching the semantic data models that can be utilized to shape it. To maximize the interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
 
 RDF portrays information as semantic triples, which are sequences of three entities (\textbf{subject}, \textbf{predicate}, and \textbf{object}) that codify a  statement~\cite{graphwise:rdf}. The subject depicts the resource being characterized and is identified by an International Resource Identifier (IRI). The property or relationship conveyed by the triple is the predicate and, similarly to the subject, it is expressed by an IRI.\@ Finally, the object is the value of the property or relationship and can be either an IRI or a literal (e.g., string, number, etc.). \Cref{fig:rdf-model} illustrates the basic concepts of the RDF model.
 
@@ -368,7 +368,7 @@ To address the need for reusable vocabularies, several ontologies covering a wid
 
 \subsection{Choosing the Ontologies}
 
-Having understood the RDF model, the next step to attain a Five--Star dataset was deciding on the ontologies to use. As became clear in \Cref{sec:development:rdf}, this is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
+Having understood the RDF model, the next step to attain a Five-Star dataset was deciding on the ontologies to use. As became clear in \Cref{sec:development:rdf}, this is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
 
 Given the characteristics of the Sagres dataset, the following six ontologies were selected:
 
@@ -412,7 +412,19 @@ The preparation of the LDAP for this project involved three phases. First, the R
 
 Creating the LDAP also entails \textbf{minting} new terms, that is, defining the domain-specific concepts that do not exist in any ontology. This process requires uploading the new terms, together with their definitions and URIs, to a persistent and dereferenceable namespace (for example, one hosted on w3id.org), so that they can be resolved and reused by others. However, since all concepts in this project could be clearly expressed using exising ontologies, no minting was needed.
 
-\Cref{fig:data-model} illustrates the RDF data model of the project. While a data-driven approach was followed, this diagram was updated \textit{a posteriori} to include the chosen classes and predicates for further clarity. \Cref{tab:vocabulary-alignment-concepts,tab:vocabulary-alignment-properties} depict the vocabulary alignment for the concepts and properties of the dataset, respectively. Finally, \Cref{tab:constraint-matrix} summarizes the constraint matrix of the project, featuring the terms that were selected to turn the dataset into its Five--Star version.
+\Cref{fig:data-model} illustrates the RDF data model of the project. While a data-driven approach was followed, this diagram was updated \textit{a posteriori} to include the chosen classes and predicates for further clarity. \Cref{tab:vocabulary-alignment-concepts,tab:vocabulary-alignment-properties} depict the vocabulary alignment for the concepts and properties of the dataset, respectively. Finally, \Cref{tab:constraint-matrix} summarizes the constraint matrix of the project, featuring the terms that were selected to turn the dataset into its Five-Star version.
+
+\section{Results and Discussion}
+
+\subsection{Improvements}
+
+\subsection{Revisiting the Classification}
+
+The new dataset has a classification of five stars in the Five-Star Open Data model. As stipulated in \Cref{sec:evaluation:five-star}, the original Sagres dataset already achieved a classification of three stars, so the challenge was attaining the last two to get a perfect score.
+
+Considering that the updated dataset uses URIs and IRIs to label concepts and resources (e.g., the Sagres ship, the Atlantic ocean, etc.), it fits the criteria for the fourth star. In fact, by leveraging RDF with the correct identifiers, the dataset can be referenced by other data, constituting a new addition to the myriad of knowledge graphs that form the Semantic Web.
+
+Regarding the fifth and final star, the dataset utilizes RDF to connect itself to other sources, allowing both humans and machines to find links between its data and external knowledge bases on the Web. For instance, as the Atlantic Ocean is represented by a URI that is linked to an equivalent resource in Wikidata, a user or application exploring the Sagres data can follow that connection to discover additional information about the ocean, such as its geographic extent or other datasets that refer to the same entity. Given that the core entities in the dataset were linked in this way, the dataset can be referenced by external data and itself features outgoing edges that situate it within the wider Web of Data, thus deserving the final classification mark.
 
 %%
 %% The next two lines define the bibliography style to be used, and
