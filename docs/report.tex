@@ -370,17 +370,17 @@ To address the need for reusable vocabularies, several ontologies covering a wid
 
 Having understood the RDF model, the next step to attain a Five--Star dataset was deciding on the ontologies to use. As became clear in \Cref{sec:development:rdf}, this is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
 
-Given the characteristics of the Sagres dataset, the following four ontologies were selected:
+Given the characteristics of the Sagres dataset, the following six ontologies were selected:
 
 \subsubsection*{Data Catalog Vocabulary (DCAT)}
 
 DCAT is a metadata ontology for describing datasets and data services.
 
-For this dataset, only one term from DCAT was needed: the \texttt{dcat:Dataset} class. As the name implies, this term was utilized to represent the central concept of the data model, which is the Sagres dataset itself. While other more generic terms from ontologies already in use could have been chosen instead, this class offers a more semantically appropriate representation, as it not only explicitly identifies the resource as a dataset but also provides numerous properties for dataset description.
+For this dataset, only one term from DCAT was needed: the \texttt{dcat:Dataset} class. As the name implies, this term was utilized to represent the central concept of the data model, which is the Sagres dataset itself. While other more generic terms from ontologies already in use could have been chosen instead, this class offers a more semantically appropriate representation, as it not only explicitly identifies the resource as a dataset but also contains numerous properties for dataset description.
 
 \subsubsection*{Dublin Core (DCTERMS)}
 
-Dublin Core is a popular metadata ontology that provides a standardized set of terms for describing and characterizing resources. As \texttt{dcat:Dataset} mostly uses predicates from this ontology to detail its attributes, namely the dataset title (\texttt{dcterms:title}), creator (\texttt{dcterms:creator}), license (\texttt{dcterms:license}), and release date (\texttt{dcterms:issued}), its inclusion in this project was necessary.
+Dublin Core is a popular metadata ontology that encompasses a standardized set of terms for describing and characterizing resources. As \texttt{dcat:Dataset} mostly uses predicates from this ontology to detail its attributes, namely the dataset title (\texttt{dcterms:title}), creator (\texttt{dcterms:creator}), license (\texttt{dcterms:license}), and release date (\texttt{dcterms:issued}), its inclusion in this project was necessary.
 
 \subsubsection*{Friend of a Friend (FOAF)}
 
@@ -393,6 +393,20 @@ For this project, \texttt{foaf:Person} was utilized as the object of the \texttt
 PROV-O is a notable ontology for documenting provenance, that is, the origin and history of a resource. It features terms for defining the entities, activities, and agents responsible for the creation, modification, and use of data, thus allowing the processes through which resources are produced and maintained to be represented alongside them.
 
 The Sagres dataset benefits from this ontology, as it facilitates outlining the activity that generated the data: the NRP Sagres 2020 voyage. By representing this excursion as a \texttt{prov:Activity}, it becomes possible to explicitly associate the dataset with the process from which it originated, establishing a link between the collected data and its generation context.
+
+\subsubsection*{OWL-Time}
+
+This ontology provides terms for detailing the temporal properties of resources, such as instants and time intervals. While most dates can be expressed using simple RDF literals, the semantically richer \texttt{time:TemporalEntity} was required by the SOSA ontology to describe temporal phenomenons.
+
+\subsubsection*{Sensor, Observation, Sample, and Actuator (SOSA)}
+
+The Semantic Sensor Network (SSN\footnote{\url{https://www.w3.org/TR/vocab-ssn/}}) is an ontology that models observations. To that end, it features concepts such as the sensors that measured the data, the features of interest that were observed, and the procedures involved in recording them. For more streamlined purposes, SSN exports a lightweight and self-contained ontology called SOSA, wherein its elementary classes and properties are established.
+
+SOSA is the core ontology of this project because it defines the terms for expressing the data collected aboard the NRP Sagres. The ship's sensors, observed properties, features of interest and individual observations, along with their results and timestamps, are all modelled with SOSA classes and properties. Furthermore, since SOSA contains a term for grouping related observations, it complies with the requirement established in ..., thus enabling the deduplication of information relating the sensors and features of interest. 
+
+\subsection{Defining the LDAP}
+
+In information science, an Application Profile (AP) is a data specification that aims to streamline data exchange in a well-defined application context. To that end, it reuses concepts from other semantic data specifications while introducing more specificity by highlighting mandatory, recommended, and optional elements~\cite{semic:application-profiles}.\ \textbf{Linked Data Application Profiles} (LDAPs) are APs written with RDF that are specifically curated for data interoperability and the Semantic Web.
 
 %%
 %% The next two lines define the bibliography style to be used, and
