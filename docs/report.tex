@@ -118,7 +118,7 @@
 %%
 %% The "title" command has an optional parameter,
 %% allowing the author to define a "short title" to be used in page headers.
-\title{Designing an Interoperable Dataset based on the 2020 NRP Sagres Excursion}
+\title{Designing an Interoperable Dataset Based on Meteorological Data from the 2020 NRP Sagres Excursion}
 
 %%
 %% The "author" command and its associated commands are used to define
@@ -153,7 +153,7 @@
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-This report overviews the development of a reusable and interoperable dataset from a low quality and unsuitable data source: a CSV comprising data collected aboard the NRP Sagres ship. The dataset is first evaluated according to the FAIR principles and the Five-Star Linked Open Data scale. Then, concepts and properties are elicited from the data and subsequently matched against RDF ontologies, maximizing semantic fit, stability, and ontology adoption. Having decided on the terms to use, the dataset's LDAP is designed and the transformtion pipeline is coded based on it. Finally, the dataset is converted to RDF and this new version is compared with the original. The five-star dataset can be found at \url{https://doi.org/10.5281/zenodo.24758752}.
+This report overviews the development of a reusable and interoperable dataset from a low quality and unsuitable data source: a CSV comprising data collected aboard the NRP Sagres ship. The dataset is first evaluated according to the FAIR principles and the Five-Star Linked Open Data scale. Then, concepts and properties are elicited from the data and subsequently matched against RDF ontologies, maximizing semantic fit, stability, and ontology adoption. Having decided on the terms to use, the dataset's LDAP is designed and the transformation pipeline is coded based on it. Finally, the dataset is converted to RDF and this new version is compared with the original. The five-star dataset can be found at \url{https://doi.org/10.5281/zenodo.24758752}.
 \end{abstract}
 
 %%
@@ -194,9 +194,9 @@ This report overviews the development of a reusable and interoperable dataset fr
 
 \section{Introduction}
 
-Data interoperability is the ability for distinct systems, applications, and devices to efficiently exchange, integrate, and manipulate data together. It pertains seamless data movement and collaboration across geographical and organizational boundaries while preserving the quality and usefulness of the data. To comply with data interoperability, certain protocols, formats, and semantic standards need to be utilized to ensure information retains fidelity when moving between platforms~\cite{pellera:interoperability}.
+Data interoperability is the ability for distinct systems, applications, and devices to efficiently exchange, integrate, and manipulate data together. It pertains to seamless data movement and collaboration across geographical and organizational boundaries while preserving the quality and usefulness of the data. To comply with data interoperability, certain protocols, formats, and semantic standards need to be utilized to ensure information retains fidelity when moving between platforms~\cite{pellera:interoperability}.
 
-This report presents the process of transforming a low quality dataset into a reusable, interoperable resource that can be readily understood by humans and machines alike. For this purpose, a dataset about meteorological data~\cite{barbosa2023sagres} collected aboard the NRP Sagres, a ship belonging to the Portuguese Navy, was picked as a case study.
+This report presents the process of transforming a low quality dataset into a reusable, interoperable resource that can be readily understood by humans and machines alike. For this purpose, a meteorological dataset about data~\cite{barbosa2023sagres} collected aboard the NRP Sagres, a ship belonging to the Portuguese Navy, was picked as a case study.
 
 \section{Dataset Evaluation}
 
@@ -210,7 +210,7 @@ The FAIR principles are a data interoperability framework designed in 2016 by Wi
 
 \subsubsection{Findability}
 
-The Findability principle states that data should be easily discoverable for both humans and machines. To achieve this, datasets should have gloablly unique and persistent identifiers, rich metadata, and be registered or indexed in searchable platforms~\cite{open-science:fair}.
+The Findability principle states that data should be easily discoverable for both humans and machines. To achieve this, datasets should have globally unique and persistent identifiers, rich metadata, and be registered or indexed in searchable platforms~\cite{open-science:fair}.
 
 \Cref{tab:findability} showcases the four Findability criteria, as well as how the chosen dataset fares against them.
 
@@ -275,9 +275,9 @@ The assessment of the selected dataset concerning the Interoperability criteria 
       hlines = {1pt},
     }
         \textbf{Criterion} & \textbf{Dataset Assessment} \\
-        {\textbf{I1} \\ (Meta)data use a formal, shared, broadly applicable language for knowledge representation (e.g. RDF).} & {Not met \\ \small{The dataset is expressed in CSV format, which is not a knowledge representation language.}} \\
+        {\textbf{I1} \\ (Meta)data use a formal, shared, broadly applicable language for knowledge representation (e.g., RDF).} & {Not met \\ \small{The dataset is expressed in CSV format, which is not a knowledge representation language.}} \\
         {\textbf{I2} \\ (Meta)data use vocabularies that themselves follow FAIR.} & {Not met \\ \small{The dataset is appropriately tagged, but no controlled vocabularies are used.}} \\
-        {\textbf{I3} \\ (Meta)data include qualified references to other (meta)data.} & {Partially met \\ \small{The previous version of this dataset is linked, as well as the SAIL Data Management Plan from which it is derived. However, there are no references to the instruments, cruise, ship, or owning instituition (the Navy).}}
+        {\textbf{I3} \\ (Meta)data include qualified references to other (meta)data.} & {Partially met \\ \small{The previous version of this dataset is linked, as well as the SAIL Data Management Plan from which it is derived. However, there are no references to the instruments, cruise, ship, or owning institution (the Navy).}}
     \end{tblr}
     \vspace{8pt}
     \caption{Dataset assessment regarding Interoperability criteria.}
@@ -286,9 +286,9 @@ The assessment of the selected dataset concerning the Interoperability criteria 
 
 \subsubsection{Reusability}
 
-The final FAIR principle is Reusability, which details how well documented and replicable the data is. To ensure a dataset is reusable, clear licensing and provenance informance must be provided~\cite{open-science:fair}.
+The final FAIR principle is Reusability, which details how well documented and replicable the data is. To ensure a dataset is reusable, clear licensing and provenance information must be provided~\cite{open-science:fair}.
 
-\Cref{tab:reusability} explains the Sagres dataset compliance with the sole Reusability criterion.
+\Cref{tab:reusability} explains the Sagres dataset's compliance with the sole Reusability criterion.
 
 \begin{table}[H]
     \centering
@@ -300,7 +300,7 @@ The final FAIR principle is Reusability, which details how well documented and r
       hlines = {1pt},
     }
         \textbf{Criterion} & \textbf{Dataset Assessment} \\
-        {\textbf{R1} \\ (Meta)data are richly described with accurate, relevant attributes, a clear license, detailed provenance, and community standards.} & {Not met \\ \small{The CSV file has no header, so the columns are not described in the dataset itself. No license is listed on the web page. Provenance is well detailed, as the original dataset is linked, as well as all modifications that were applied to it.}} \\
+        {\textbf{R1} \\ (Meta)data are richly described with accurate, relevant attributes, a clear license, detailed provenance, and community standards.} & {Partially met \\ \small{The CSV file has no header, so the columns are not described in the dataset itself. The dataset is published under a Creative Commons Attribution 4.0 license~\cite{ccby4}. Provenance is well detailed, as the original dataset is linked, as well as all modifications that were applied to it.}} \\
     \end{tblr}
     \vspace{8pt}
     \caption{Dataset assessment regarding Reusability criteria.}
@@ -309,33 +309,33 @@ The final FAIR principle is Reusability, which details how well documented and r
 
 \subsection{Five-Star Linked Open Data}\label{sec:evaluation:five-star}
 
-The Five-Star Linked Open Data is a dataset classification scale that evaluates the interoperability of data. It was invented in 2010 by Tim Berners-Lee and utilizes a five-point sequential scale, wherein datasets are awarded stars based on how many criteria they abide by.
+The Five-Star Linked Open Data is a dataset classification scale that evaluates the interoperability of data. It was invented in 2010 by Tim Berners-Lee and utilizes a five-point sequential scale, wherein datasets are awarded stars based on how many criteria they meet.
 
 In the Five-Star Linked Open Data scale, the selected dataset achieves \textbf{three stars} because it is publicly available in an open, non-proprietary file format: CSV. However, it does not use any open standard from W3C for identification, so it does not meet the requirements for a higher score.
 
-Despite its average rating, the Sagres dataset contains a huge issue that significantly hinders its usability: it does not feature a header. This auxiliary row, usually the first in CSV files, names each of the attributes in the dataset, providing additional insight into the values they present. Instead, information about its columns is displayed on the web page where the dataset is hosted, which forces users to consult an external source to properly interpret the data.
+Despite its average rating, the Sagres dataset contains an issue that significantly hinders its usability: it does not feature a header. This auxiliary row, usually the first in CSV files, names each of the attributes in the dataset, providing additional insight into the values they present. Instead, information about its columns is displayed on the web page where the dataset is hosted, which forces users to consult an external source to properly interpret the data.
 
 \subsection{Ethics in data}\label{sec:evaluation:ethics}
 
-The dataset is published under a Creative Commons Attribution 4.0 licence~\cite{ccby4}, which allows redistribution and transformation provided the creator is credited and changes are indicated. A 5-star version of this dataset is, therefore, a permitted derivative, provided it cites the original record~\cite{barbosa2023sagres} and documents every transformation.
+The dataset is published under a Creative Commons Attribution 4.0 licence~\cite{ccby4}, which allows redistribution and transformation provided the creator is credited and changes are indicated. A five-star version of this dataset is, therefore, a permitted derivative, provided it cites the original record~\cite{barbosa2023sagres} and documents every transformation.
 
-It contains no personal data following the GDPR guidelines; the observations describe the environment around the vessel, not individuals, and only the author and contributor are named in the metadata. The positions form the trajectory of the vessel, but its route and port calls were publicly announced, so publication adds no meaningful exposure.
+Under the GDPR guidelines, the dataset contains no critical personal data -- the observations describe the environment around the vessel, not individuals, and only the author and contributor are named in the metadata. The positions form the trajectory of the vessel, but its route and port calls were publicly announced, so publication adds no meaningful exposure.
 
-Representativeness is the main limitation. The data follows a single ship track between January and May 2020, covering one season along a narrow path rather than the Atlantic as a whole; the planned circumnavigation was interrupted by the COVID-19 pandemic, reducing the global route to an Atlantic loop. A sailing ship also routes for favorable winds and away from storms, likely biasing wind and wave values toward moderate conditions, and several variables (water bucket temperature, visibility, cloud cover) are manual observations subject to observer variability. Treating the data as an Atlantic climatology, or as general model-training data, could therefore lead to misleading conclusions.
+Representativeness is the main limitation. The data follows a single ship track between January and May 2020, covering one season along a narrow path rather than the Atlantic as a whole; the planned circumnavigation was interrupted by the COVID-19 pandemic, reducing the global route to an Atlantic loop. A sailing ship is also routed toward favorable winds and away from storms, likely biasing wind and wave values toward moderate conditions, and several variables (water bucket temperature, visibility, cloud cover) are manual observations subject to observer variability. Treating the data as an Atlantic climatology, or as general model-training data, could therefore lead to misleading conclusions.
 
 Provenance is well documented: the record has a DOI, links to the raw version it derives from, and references the SAIL project's Data Management Plan~\cite{sailDMP}. However, corrections were made by manual editing, so they are described but not reproducible.
 
-The main risk of reuse is decontextualisation rather than malicious use: once linked, individual observations could be merged into other datasets without these caveats. The Five-Star version should therefore carry provenance and known limitations alongside the data.
+The main risk of reuse is decontextualisation rather than malicious use: once linked, individual observations could be merged into other datasets without these caveats. The five-star version should therefore carry provenance and known limitations alongside the data.
 
 \section{Development}\label{sec:development}
 
-This section overviews the process by which the three-star dataset was transformed to achieve the maximum score in the Five-Star Open Data model.
+This section overviews the process by which the three-star dataset was transformed to achieve the maximum score in the Five-Star Linked Open Data model.
 
 \subsection{Understanding the RDF Data Model}\label{sec:development:rdf}
 
-The first step in designing a five-star dataset is researching the semantic data models that can be utilized to shape it. To maximize the interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
+The first step in designing a five-star dataset is researching the semantic data models that can be utilized to shape it. To maximize interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
 
-RDF portrays information as semantic triples, which are sequences of three entities (\textbf{subject}, \textbf{predicate}, and \textbf{object}) that codify a  statement~\cite{graphwise:rdf}. The subject depicts the resource being characterized and is identified by an International Resource Identifier (IRI). The property or relationship conveyed by the triple is the predicate and, similarly to the subject, it is expressed by an IRI.\@ Finally, the object is the value of the property or relationship and can be either an IRI or a literal (e.g., string, number, etc.). \Cref{fig:rdf-model} illustrates the basic concepts of the RDF model.
+RDF portrays information as semantic triples, which are sequences of three entities (\textbf{subject}, \textbf{predicate}, and \textbf{object}) that codify a  statement~\cite{graphwise:rdf}. The subject depicts the resource being characterized and is identified by an Internationalized Resource Identifier (IRI). The property or relationship conveyed by the triple is the predicate and, similarly to the subject, it is expressed by an IRI.\@ Finally, the object is the value of the property or relationship and can be either an IRI or a literal (e.g., string, number, etc.). \Cref{fig:rdf-model} illustrates the basic concepts of the RDF model.
 
 \begin{figure}[H]
   \centering
@@ -344,7 +344,7 @@ RDF portrays information as semantic triples, which are sequences of three entit
   \label{fig:rdf-model}
 \end{figure}
 
-When represented by IRIs, RDF objects can themselves be resources and, as such, the subjects of other triples. Consequently, a \textbf{knowledge graph} is established because separate triples become interconnected and enrich the data. These links can even extend to datasets: if two or more graphs share nodes, information from distinct sources becomes intertwinned. \Cref{fig:rdf-example} demonstrates an example of how RDF can be leveraged to increase the linkability of data.
+When represented by IRIs, RDF objects can themselves be resources and, as such, the subjects of other triples. Consequently, a \textbf{knowledge graph} is established because separate triples become interconnected and enrich the data. These links can even extend across datasets: if two or more graphs share nodes, information from distinct sources becomes intertwined. \Cref{fig:rdf-example} demonstrates an example of how RDF can be leveraged to increase the linkability of data.
 
 \begin{figure}[H]
   \centering
@@ -353,30 +353,30 @@ When represented by IRIs, RDF objects can themselves be resources and, as such, 
   \label{fig:rdf-example}
 \end{figure}
 
-While RDF is a powerful framework for defining interoperable data, it is ineffective if every developer defines their own concepts to model their datasets. The strength of RDF lies in the reuse of resources: if datasets point to commonly used terms with well established meanings, then their data becomes intrinsically connected with other datasets that utilize the same terms. This is precisely the objective of the Semantic Web: to have data move beyond standalone information on the web by creating links that allow people and machines alike to explore the web of data~\cite{berners-lee:linked-data}.
+While RDF is a powerful framework for defining interoperable data, it is ineffective if every developer defines their own concepts to model their datasets. The strength of RDF lies in the reuse of resources: if datasets point to commonly used terms with well-established meanings, then their data becomes intrinsically connected with other datasets that utilize the same terms. This is precisely the objective of the Semantic Web: to have data move beyond standalone information on the web by creating links that allow people and machines alike to explore the web of data~\cite{berners-lee:linked-data}.
 
 An \textbf{ontology} is a formal representation of knowledge in a specific domain. It constitutes the collection of terms needed to express the information within said domain and includes the concepts (subjects and objects) and properties (predicates) that link them~\cite{medium:ontology}. For instance, a video game ontology could be defined to establish the relationships between games, game genres, developers, and reviewers.
 
-Ontologies specify two types of terms: \textbf{classes} and \textbf{properties}. Classes correspond to RDF resources and pertain to the entities in the knowledge domain. In turn, properties are the RDF predicates and define how two entities are related. Depending on the types of resources that they link, properties can be classified as \textbf{datatype} or \textbf{object}: the former relate a class to a literal value (e.g. `Bob is 35 years old.'), whereas the latter connect two classes (e.g., `Bob is married to Alice.').
+Ontologies specify two types of terms: \textbf{classes} and \textbf{properties}. Classes correspond to RDF resources and pertain to the entities in the knowledge domain. In turn, properties are the RDF predicates and define how two entities are related. Depending on the types of resources that they link, properties can be classified as \textbf{datatype} or \textbf{object}: the former relate a class to a literal value (e.g., `Bob is 35 years old.'), whereas the latter connect two classes (e.g., `Bob is married to Alice.').
 
-To address the need for reusable vocabularies, several ontologies covering a wide range of terms, from frequently used notation to domain--specific knowledge, have been published online. The followist list presents a few of the most widely adopted:
+To address the need for reusable vocabularies, several ontologies covering a wide range of terms, from frequently used concepts (e.g., person, document, etc.) to domain-specific knowledge, have been published online. The following list presents a few of the most widely adopted:
 
 \begin{itemize}
-  \item \textbf{Dublin Core (DCTERMS)\footnote{\url{https://www.dublincore.org/specifications/dublin-core/dcmi-terms/}} -} A metadata vocabulary featuring common terms for describing resources, such as title, creator, subject, date, format, and license, among others.
-  \item \textbf{PROV-O\footnote{\url{https://www.w3.org/TR/prov-o/}} -} The W3C Provenance Ontology, which provides a set of classes and properties for representing and exchanging provenance information. It enables describing the entities, activities, and agents involved in the creation, modification, and use of resources.
-  \item \textbf{Friend of a Friend (FOAF)\footnote{\url{https://xmlns.com/foaf/spec/}} -} An ontology for describing people, their characteristics, social relationships, and affiliations, as well as the connections between people and the resources they create or interact with.
-  \item \textbf{GeoSPARQL\footnote{\url{https://www.ogc.org/standards/geosparql/}} -} An ontology for representing and describing geospatial information, providing standardized concepts and properties for expressing geographic features, locations, and spatial relationships.
+  \item \textbf{Dublin Core (DCTERMS)\footnote{\url{https://www.dublincore.org/specifications/dublin-core/dcmi-terms/}} --} A metadata vocabulary featuring common terms for describing resources, such as title, creator, subject, date, format, and license, among others.
+  \item \textbf{PROV-O\footnote{\url{https://www.w3.org/TR/prov-o/}} --} The W3C Provenance Ontology, which provides a set of classes and properties for representing and exchanging provenance information. It enables describing the entities, activities, and agents involved in the creation, modification, and use of resources.
+  \item \textbf{Friend of a Friend (FOAF)\footnote{\url{https://xmlns.com/foaf/spec/}} --} An ontology for describing people, their characteristics, social relationships, and affiliations, as well as the connections between people and the resources they create or interact with.
+  \item \textbf{GeoSPARQL\footnote{\url{https://www.ogc.org/standards/geosparql/}} --} An ontology for representing and describing geospatial information, providing standardized concepts and properties for expressing geographic features, locations, and spatial relationships.
 \end{itemize}
 
 \subsection{Choosing the Ontologies}
 
-Having understood the RDF model, the next step to attain a Five-Star dataset was deciding on the ontologies to use. As became clear in \Cref{sec:development:rdf}, this is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
+Having understood the RDF model, the next step to attain a five-star dataset was deciding on the ontologies to use. As became clear in \Cref{sec:development:rdf}, this is a crucial step in designing interoperable datasets, requiring a balance between domain coverage and the widespread adoption of the selected ontologies.
 
 Given the characteristics of the Sagres dataset, the following six ontologies were selected:
 
 \subsubsection*{Data Catalog Vocabulary (DCAT)}
 
-DCAT is a metadata ontology for describing datasets and data services.
+DCAT~\footnote{\url{https://www.w3.org/TR/vocab-dcat-3/}} is a metadata ontology for describing datasets and data services.
 
 For this dataset, only one term from DCAT was needed: the \texttt{dcat:Dataset} class. As the name implies, this term was utilized to represent the central concept of the data model, which is the Sagres dataset itself. While other more generic terms from ontologies already in use could have been chosen instead, this class offers a more semantically appropriate representation, as it not only explicitly identifies the resource as a dataset but also contains numerous properties for dataset description.
 
@@ -386,7 +386,7 @@ Dublin Core is a popular metadata ontology that encompasses a standardized set o
 
 \subsubsection*{Friend of a Friend (FOAF)}
 
-FOAF is the standard ontology for representing people and social relationships. It provides a plethora of terms for describing individuals and their characteristics, such as their names, email addresses, affiliations, and relationships with other people and resources.
+FOAF is the de facto standard for representing people and social relationships. It provides a plethora of terms for describing individuals and their characteristics, such as their names, email addresses, affiliations, and relationships with other people and resources.
 
 For this project, \texttt{foaf:Person} was utilized as the object of the \texttt{dcterms:creator} predicate to identify the author of the dataset. Similarly to \texttt{dcat:Dataset}, other classes could have been chosen instead, but the explicit specification that the dataset was curated by a human was an important semantic aspect that should not be overlooked.
 
@@ -398,37 +398,37 @@ The Sagres dataset benefits from this ontology, as it facilitates outlining the 
 
 \subsubsection*{OWL-Time}
 
-This ontology provides terms for detailing the temporal properties of resources, such as instants and time intervals. While most dates can be expressed using simple RDF literals, the semantically richer \texttt{time:TemporalEntity} was required by the SOSA ontology to describe temporal phenomenons.
+This ontology provides terms for detailing the temporal properties of resources, such as instants and time intervals. While most dates can be expressed using simple RDF literals, the semantically richer \texttt{time:TemporalEntity} was required by the SOSA ontology to describe temporal phenomenona.
 
 \subsubsection*{Sensor, Observation, Sample, and Actuator (SOSA)}
 
-The Semantic Sensor Network (SSN\footnote{\url{https://www.w3.org/TR/vocab-ssn/}}) is an ontology that models observations. To that end, it features concepts such as the sensors that measured the data, the features of interest that were observed, and the procedures involved in recording them. For more streamlined purposes, SSN exports a lightweight and self-contained ontology called SOSA, wherein its elementary classes and properties are established.
+The Semantic Sensor Network (SSN\footnote{\url{https://www.w3.org/TR/vocab-ssn/}}) is an ontology that models observations. To that end, it features concepts such as the sensors that measured the data, the features of interest that were observed, and the procedures involved in recording them. For more streamlined purposes, SSN includes a lightweight and self-contained ontology called SOSA, wherein its elementary classes and properties are established.
 
-SOSA is the core ontology of this project because it defines the terms for expressing the data collected aboard the NRP Sagres. The ship's sensors, observed properties, features of interest and individual observations, along with their results and timestamps, are all modelled with SOSA classes and properties. Furthermore, since SOSA contains a term for grouping related observations, it enables the deduplication of information relating the sensors and features of interest, preventing them from having to be repeated for each invididual measurement. 
+SOSA is the core ontology of this project because it defines the terms for expressing the data collected aboard the NRP Sagres. The ship's sensors, observed properties, features of interest and individual observations, along with their results and timestamps, are all modelled with SOSA classes and properties. Furthermore, since SOSA contains a term for grouping related observations, it enables the deduplication of information relating to the sensors and features of interest, preventing them from having to be repeated for each individual measurement. 
 
 \subsection{Designing the LDAP}
 
-In information science, an Application Profile (AP) is a data specification that aims to streamline data exchange in a well-defined application context. To that end, it reuses concepts from other semantic data specifications while introducing more specificity by highlighting mandatory, recommended, and optional elements~\cite{semic:application-profiles}.\ \textbf{Linked Data Application Profiles} (LDAPs) are APs written with RDF that are specifically curated for data interoperability and the Semantic Web.
+In information science, an Application Profile (AP) is a data specification that aims to streamline data exchange in a well-defined application context. To that end, it reuses concepts from other semantic data specifications while introducing more specificity by highlighting mandatory, recommended, and optional elements~\cite{semic:application-profiles}.\ \textbf{Linked Data Application Profiles} (LDAPs) are APs written in RDF that are specifically curated for data interoperability and the Semantic Web.
 
-The preparation of the LDAP for this project involved three phases. First, the RDF data model was schematized, following a data-driven and bottom-up approach where the values from the dataset and respective constraints were duly scrutinized. Then, for each concept in the data model, candidate classes and properties were elicited, a process which is designated \textbf{vocabulary alignment}. Finally, for each term in the vocabulary, the best candidate was selected by balancing three criteria: semantic fit, stability, and ontology adoption. The output of this final stage, and consequently the main artifact of the LDAP, was a \textbf{constraint matrix}, which is a table detailing the domain, range, cardinality, and encoding scheme of every term used in the project.
+The preparation of the LDAP for this project involved three phases. First, the RDF data model was schematized, following a data-driven and bottom-up approach where the values from the dataset and respective constraints were duly scrutinized. Then, for each concept in the data model, candidate classes and properties were elicited, a process which is known as \textbf{vocabulary alignment}. Finally, for each term in the vocabulary, the best candidate was selected by balancing three criteria: semantic fit, stability, and ontology adoption. The output of this final stage, and consequently the main artifact of the LDAP, was a \textbf{constraint matrix}, which is a table detailing the range, cardinality, and encoding scheme of every term used in the project.
 
-Creating the LDAP also entails \textbf{minting} new terms, that is, defining the domain-specific concepts that do not exist in any ontology. This process requires uploading the new terms, together with their definitions and URIs, to a persistent and dereferenceable namespace (for example, one hosted on w3id.org), so that they can be resolved and reused by others. However, since all concepts in this project could be clearly expressed using exising ontologies, no minting was needed.
+Creating the LDAP may also entail \textbf{minting} new terms, that is, defining the domain-specific concepts that do not exist in any ontology. This process requires uploading the new terms, together with their definitions and URIs, to a persistent and dereferenceable namespace (for example, one hosted on w3id.org), so that they can be resolved and reused by others. However, since all concepts in this project could be clearly expressed using existing ontologies, no minting was needed.
 
-\Cref{fig:data-model} illustrates the RDF data model of the project. While a data-driven approach was followed, this diagram was updated \textit{a posteriori} to include the chosen classes and predicates for further clarity. \Cref{tab:vocabulary-alignment-concepts,tab:vocabulary-alignment-properties} depict the vocabulary alignment for the concepts and properties of the dataset, respectively. Finally, \Cref{tab:constraint-matrix} summarizes the constraint matrix of the project, featuring the terms that were selected to turn the dataset into its Five-Star version.
+\Cref{fig:data-model} illustrates the RDF data model of the project. While a data-driven approach was followed, this diagram was updated \textit{a posteriori} to include the chosen classes and predicates for further clarity. \Cref{tab:vocabulary-alignment-concepts,tab:vocabulary-alignment-properties} depict the vocabulary alignment for the concepts and properties of the dataset, respectively. Finally, \Cref{tab:constraint-matrix} summarizes the constraint matrix of the project, featuring the terms that were selected to turn the dataset into its five-star version.
 
 \subsection{Implementing the Conversion Pipeline}
 
-Having elicited all the requirements for the interoperable dataset, the final step to achieve the five-star rating is is designing a pipeline for extracting the information from the CSV file and converting it to RDF. The output of this stage were two code files: a SHACL file for validation and the actual program for creating the new dataset version.
+Having elicited all the requirements for the interoperable dataset, the final step to achieve the five-star rating is designing a pipeline for extracting the information from the CSV file and converting it to RDF. The output of this stage was two code files: a SHACL file for validation and the actual program for creating the new dataset version.
 
-The Shapes Constraint Language (SHACL) is a W3C standard for enumerating the conditions a dataset must abide by, namely the type, domain, range, cardinality, and relationships of terms. A SHACL file contains RDF statements that detail the dataset structure and expected values~\cite{ontotext:shacl}. Therefore, this ontology allows developers to automatically validate a dataset, detecting missing, malformed, or inconsistent values before the data is published. Since the shape of the dataset is expected to remain constant, the SHACL file for this project was written manually, not requiring code to generate it.
+The Shapes Constraint Language (SHACL) is a W3C standard for enumerating the conditions a dataset must abide by, namely the type, domain, range, cardinality, and relationships of terms. A SHACL file contains RDF statements that detail the dataset structure and expected values~\cite{ontotext:shacl}. Therefore, this constraint language allows developers to automatically validate a dataset, detecting missing, malformed, or inconsistent values before the data is published. Since the shape of the dataset is expected to remain constant, the SHACL file for this project was written manually, not requiring code to generate it.
 
-The conversion pipeline itself was programmed in Python\footnote{\url{https://www.python.org/}} due to its ease of use and curated libraries for RDF development. For each observation column in the original CSV file, it loops through the values and converts non-empty cells, grouping the measurements together and linking them to their respective sensor and feature of interest. Moreover, in addition to the dataset generation, it contains a verification step that utilizes the SHACL file to ensure the dataset contraints are met.
+The conversion pipeline itself was programmed in Python\footnote{\url{https://www.python.org/}} due to its ease of use and curated libraries for RDF development. For each observation column in the original CSV file, it loops through the values and converts non-empty cells, grouping the measurements together and linking them to their respective sensor and feature of interest. Moreover, in addition to the dataset generation, it contains a verification step that utilizes the SHACL file to ensure the dataset constraints are met.
 
 \section{Results and Discussion}
 
-The new dataset was generated following the process described in \Cref{sec:development}. It features two main sections: the metadata and the observation columns, as portayed in \Cref{fig:data-model}. The observations are grouped by observable property, as that separation allows reusing the sensor and feature of interest information.
+The new dataset was generated following the process described in \Cref{sec:development}. It features two main sections: the metadata and the observations, as portrayed in \Cref{fig:data-model}. The observations are grouped by observable property, as that separation allows reusing the sensor and feature of interest information.
 
-This section presents the advantages of the new dataset compared to the source version, as well as its reevaluation on the Five-Star Open Data model.
+This section presents the advantages of the new dataset compared to the source version, as well as its reevaluation on the Five-Star Linked Open Data model.
 
 \subsection{Publishing the Dataset}
 
@@ -442,23 +442,23 @@ The version of the dataset developed for this project enhances the original in a
 
 Moreover, since the dataset employs RDF with URIs and IRIs that resolve to ontology definitions, each observation exhibits an inherent formal meaning. As such, metadata is not only embedded in the dataset but also comprehensible by machines, bypassing the limitation of column headers that only humans can decipher. In turn, data can be interpreted, validated, and integrated automatically, without human-written documentation or custom parsing.
 
-Naturally, there are some areas where the original dataset outshines the new version, particularly concerning performance. In fact, for more streamlined purposes, it is more accessible to fetch the needed values from the original tabular columns. For example, a weather app that merely wants to record the temperatures of the Atlantic ocean during this excursion would find the extra provenance and metadata information fruitless. Nevertheless, for general-purpose use, the RDF version is the stronger option because it is self-contained, self-describing, and carries the context of the voyage and its observations, so it can be examined and reused without external documentation.
+Naturally, there are some areas where the original dataset outshines the new version, particularly concerning performance. In fact, for more streamlined purposes, it is more accessible to fetch the needed values from the original tabular columns. For example, a weather app that merely wants to record the temperatures of the Atlantic Ocean during this excursion would find the extra provenance and metadata information fruitless. Nevertheless, for general-purpose use, the RDF version is the stronger option because it is self-contained, self-describing, and carries the context of the voyage and its observations, so it can be examined and reused without external documentation.
 
 \subsection{Revisiting the Classification}
 
-The new dataset has a classification of five stars in the Five-Star Open Data model. As stipulated in \Cref{sec:evaluation:five-star}, the original Sagres dataset already achieved a classification of three stars, so the challenge was attaining the last two to get a perfect score.
+The new dataset has a classification of five stars in the Five-Star Linked Open Data model. As stipulated in \Cref{sec:evaluation:five-star}, the original Sagres dataset already achieved a classification of three stars, so the challenge was attaining the last two to get a perfect score.
 
-Considering that the updated dataset uses URIs and IRIs to label concepts and resources (e.g., the Sagres ship, the Atlantic ocean, etc.), it fits the criteria for the fourth star. In fact, by leveraging RDF with the correct identifiers, the dataset can be referenced by other data, constituting a new addition to the myriad of knowledge graphs that form the Semantic Web.
+Considering that the updated dataset uses URIs and IRIs to label concepts and resources (e.g., the Sagres ship, the Atlantic Ocean, etc.), it fits the criteria for the fourth star. In fact, by leveraging RDF with the correct identifiers, the dataset can be referenced by other data, constituting a new addition to the myriad of knowledge graphs that form the Semantic Web.
 
 Regarding the fifth and final star, the dataset utilizes RDF to connect itself to other sources, allowing both humans and machines to find links between its data and external knowledge bases on the Web. For instance, as the Atlantic Ocean is represented by a URI that is linked to an equivalent resource in Wikidata, a user or application exploring the Sagres data can follow that connection to discover additional information about the ocean, such as its geographic extent or other datasets that refer to the same entity. Given that the core entities in the dataset were linked in this way, the dataset can be referenced by external data and itself features outgoing edges that situate it within the wider Web of Data, thus deserving the final classification mark.
 
 \section{Conclusion}
 
-This report presented the transformation of the Sagres dataset from a standard CSV file to an interlinked resource. By leveraging RDF to simultaneously provide persistent identifiers to its information and connect to other data sources scattered across the Web, the new version of the dataset proves easy to adopt and reuse.
+This report presented the transformation of the Sagres dataset from a standard CSV file to an interlinked resource. By leveraging RDF to simultaneously provide persistent identifiers fpr its information and connect to other data sources scattered across the Web, the new version of the dataset proves easy to adopt and reuse.
 
 Compared to the tabular variant, the RDF dataset embeds its metadata and provenance directly alongside the observations, so it can be interpreted, queried, and integrated without external documentation. This comes at a cost in performance and simplicity, which makes the original format preferable for narrow and lightweight uses. For general-purpose use, however, the RDF version is the more complete and reusable resource.
 
-Regarding future work, the most important next step would be exposing the dataset through a public SPARQL endpoint so it could be queried by other applications. Additional linkage to other sources (e.g., oceanographic datasets) would also enrich the interoperability of the data, making it possible to compare and combine the Sagres observations with measurements from other campaigns and to place them in a broader scientific context. Lastly, applying the methodology described in this report to observations from other voyages would also determine how well it generalizes and help identify points for improvement.
+Regarding future work, the most important next step would be exposing the dataset through a public SPARQL endpoint so it could be queried by other applications. Additional linkage to other sources (e.g., oceanographic datasets) would also enrich the interoperability of the data, making it possible to compare and combine the Sagres observations with measurements from other campaigns and to place them in a broader scientific context. Lastly, applying the methodology described in this report to observations from other voyages would demonstrate how well it generalizes and help identify points for improvement.
 
 %%
 %% The next two lines define the bibliography style to be used, and
@@ -496,7 +496,7 @@ Regarding future work, the most important next step would be exposing the datase
     rowhead = 1,
   }
     \textbf{Concept} & \textbf{Candidate RDF classes} & \textbf{Selection} \\
-    {\textbf{Dataset} \\ \small{The dataset being described.}} & {\texttt{dcat:Dataset} \\ \texttt{schema:Dataset} \\ \texttt{void:Dataset} \\ \texttt{qb:DataSet} \\ \texttt{prov:Entity}} & {\texttt{dcat:Dataset} \\ \small{The W3C standard for describing datasets in catalogs, and the class that DCAT's own properties (\texttt{dcterms:title}, \texttt{dcterms:license}, \dots) are defined for. Ontologies \texttt{void:} and \texttt{qb:} target RDF-specific or statistical-cube datasets, and \texttt{schema:Dataset} would add a vocabulary.}} \\
+    {\textbf{Dataset} \\ \small{The dataset being described.}} & {\texttt{dcat:Dataset} \\ \texttt{schema:Dataset} \\ \texttt{void:Dataset} \\ \texttt{qb:DataSet} \\ \texttt{prov:Entity}} & {\texttt{dcat:Dataset} \\ \small{The W3C standard for describing datasets in catalogs, and the class that DCAT's own properties (\texttt{dcterms:title}, \texttt{dcterms:license}, \dots) recommend. Ontologies \texttt{void:} and \texttt{qb:} target RDF-specific or statistical-cube datasets, and \texttt{schema:Dataset} would add a vocabulary.}} \\
     {\textbf{Person} \\ \small{The person who created the dataset.}} & {\texttt{foaf:Person} \\ \texttt{schema:Person} \\ \texttt{prov:Person} \\ \texttt{vcard:Individual}} & {\texttt{foaf:Person} \\ \small{Widely deployed and compatible with the \texttt{dcterms:Agent} range of \texttt{dcterms:creator}. \texttt{prov:Person} would be more parsimonious since PROV-O is already used, but it is far less adopted for describing people.}} \\
     {\textbf{Location} \\ \small{The spatial extent covered by the dataset.}} & {\texttt{dcterms:Location} \\ \texttt{geo:Feature} \\ \texttt{geo:SpatialThing} \\ \texttt{schema:Place}} & {\texttt{dcterms:Location} \\ \small{The range DCAT uses for spatial coverage, and a good match for a named region such as the Atlantic Ocean. \texttt{geo:Feature} (GeoSPARQL) would only be worth it if geometries are attached.}} \\
     {\textbf{License document} \\ \small{The license that governs reuse of the dataset.}} & {\texttt{dcterms:LicenseDocument} \\ \texttt{cc:License} \\ \texttt{odrl:Policy} \\ \texttt{spdx:License}} & {\texttt{dcterms:LicenseDocument} \\ \small{The range of \texttt{dcterms:license} in DCAT, and DCMI Terms is already in the model. The license itself is identified by its SPDX URI. The class \texttt{cc:License} covers only Creative Commons and ODRL is much heavier.}} \\
