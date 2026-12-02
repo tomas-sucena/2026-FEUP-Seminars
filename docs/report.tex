@@ -118,7 +118,7 @@
 %%
 %% The "title" command has an optional parameter,
 %% allowing the author to define a "short title" to be used in page headers.
-\title{Improving meteorological data from NRP Sagres}
+\title{Designing an Interoperable Dataset based on the 2020 NRP Sagres Excursion}
 
 %%
 %% The "author" command and its associated commands are used to define
@@ -153,7 +153,7 @@
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-This report overviews the development of a reusable and interoperable dataset from a low quality and unsuitable data source: a CSV comprising data collected aboard the NRP Sagres ship. The dataset is first evaluated according to the FAIR principles and the Five-Star Linked Open Data scale, which are standard measures for data interoperability.
+This report overviews the development of a reusable and interoperable dataset from a low quality and unsuitable data source: a CSV comprising data collected aboard the NRP Sagres ship. The dataset is first evaluated according to the FAIR principles and the Five-Star Linked Open Data scale. Then, concepts and properties are elicited from the data and subsequently matched against RDF ontologies, maximizing semantic fit, stability, and ontology adoption. Having decided on the terms to use, the dataset's LDAP is designed and the transformtion pipeline is coded based on it. Finally, the dataset is converted to RDF and this new version is compared with the original. The five-star dataset can be found at \url{https://doi.org/10.5281/zenodo.24758752}.
 \end{abstract}
 
 %%
@@ -176,7 +176,8 @@ This report overviews the development of a reusable and interoperable dataset fr
 %% information and the body of the document, and typically spans the
 %% page.
 \begin{teaserfigure}
- \includegraphics[width=\textwidth]{figures/Sagres_navio-escola.jpg}
+ \includegraphics[width=0.85\textwidth]{figures/Sagres_navio-escola.jpg}
+  \centering
   \caption{The NRP Sagres ship, an asset of the Portuguese navy.}
   \Description{The NRP Sagres Ship leaving port.}
   \label{fig:teaser}
@@ -328,9 +329,11 @@ The main risk of reuse is decontextualisation rather than malicious use: once li
 
 \section{Development}\label{sec:development}
 
+This section overviews the process by which the three-star dataset was transformed to achieve the maximum score in the Five-Star Open Data model.
+
 \subsection{Understanding the RDF Data Model}\label{sec:development:rdf}
 
-The first step in designing a Five-Star dataset is researching the semantic data models that can be utilized to shape it. To maximize the interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
+The first step in designing a five-star dataset is researching the semantic data models that can be utilized to shape it. To maximize the interoperability, the \textbf{Resource Description Framework} (RDF) was adopted for this purpose since it is the most prominent model in the Semantic Web.
 
 RDF portrays information as semantic triples, which are sequences of three entities (\textbf{subject}, \textbf{predicate}, and \textbf{object}) that codify a  statement~\cite{graphwise:rdf}. The subject depicts the resource being characterized and is identified by an International Resource Identifier (IRI). The property or relationship conveyed by the triple is the predicate and, similarly to the subject, it is expressed by an IRI.\@ Finally, the object is the value of the property or relationship and can be either an IRI or a literal (e.g., string, number, etc.). \Cref{fig:rdf-model} illustrates the basic concepts of the RDF model.
 
@@ -426,6 +429,12 @@ The conversion pipeline itself was programmed in Python\footnote{\url{https://ww
 The new dataset was generated following the process described in \Cref{sec:development}. It features two main sections: the metadata and the observation columns, as portayed in \Cref{fig:data-model}. The observations are grouped by observable property, as that separation allows reusing the sensor and feature of interest information.
 
 This section presents the advantages of the new dataset compared to the source version, as well as its reevaluation on the Five-Star Open Data model.
+
+\subsection{Publishing the Dataset}
+
+For the dataset to be truly interoperable, the RDF version was published on Zenodo so a persistent identifier could be generated for its release. The output was a DOI that uniquely identifies the new Sagres dataset, as well as any future versions that might be developed: \url{https://doi.org/10.5281/zenodo.24758752}.
+
+The Zenodo record includes descriptive metadata and references to the original Sagres dataset. Additionally, the GitHub repository which hosts the conversion pipeline is linked for further contextualization. Given that Zenodo hosts files rather than a triple store, the dataset itself is distributed as a downloadable RDF file, which can be loaded into any triple store for querying.
 
 \subsection{Improvements}
 
